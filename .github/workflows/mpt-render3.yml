@@ -1,0 +1,30 @@
+name: mpt-render3
+on:
+  workflow_dispatch: {}
+  push:
+    paths:
+      - .github/workflows/mpt-render3.yml
+      - render_test3.py
+permissions:
+  contents: write
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg imagemagick
+      - run: pip install -q -r requirements.txt
+      - run: python render_test3.py 2>&1 | tail -40
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - run: |
+          test -f out/test_render.mp4
+          git config user.name bot
+          git config user.email bot@example.com
+          git add -f out/test_render.mp4
+          git commit -m "test render output"
+          git push
