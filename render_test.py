@@ -3,7 +3,7 @@ sys.path.insert(0, os.getcwd())
 cfg = open("config.example.toml").read()
 cfg = re.sub(r'(?m)^llm_provider\s*=.*$', 'llm_provider = "gemini"', cfg)
 cfg = re.sub(r'(?m)^gemini_api_key\s*=.*$', 'gemini_api_key = "%s"' % os.environ["GEMINI_API_KEY"], cfg)
-cfg = re.sub(r'(?m)^gemini_model_name\s*=.*$', 'gemini_model_name = "gemini-2.0-flash"', cfg)
+cfg = re.sub(r'(?m)^gemini_model_name\s*=.*$', 'gemini_model_name = "gemini-3.8-flash"', cfg)
 open("config.toml", "w").write(cfg)
 os.makedirs("local_mats", exist_ok=True)
 for i, col in enumerate(["0x1b5e20", "0x0d47a1", "0x4e342e"]):
